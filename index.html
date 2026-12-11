@@ -2,213 +2,172 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para minha princesa ❤️</title>
-
-<style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Georgia, serif;
-    color: #71394e;
-    text-align: center;
-    background: linear-gradient(135deg, #ffe1eb, #fff0f5, #fbd0df);
-    overflow-x: hidden;
-}
-
-.container {
-    max-width: 750px;
-    margin: auto;
-    padding: 45px 20px;
-    position: relative;
-    z-index: 1;
-}
-
-h1 {
-    color: #b65378;
-    font-size: 46px;
-    margin-bottom: 15px;
-}
-
-.subtitulo {
-    font-size: 18px;
-    margin-bottom: 25px;
-}
-
-.foto {
-    width: 100%;
-    max-width: 430px;
-    border-radius: 22px;
-    margin: 20px auto 35px;
-    display: block;
-    box-shadow: 0 8px 25px #d98ba844;
-}
-
-.card {
-    background: rgba(255,255,255,0.85);
-    padding: 35px 25px;
-    margin: 25px 0;
-    border-radius: 22px;
-    box-shadow: 0 8px 25px #d98ba833;
-}
-
-h2 {
-    color: #b65378;
-    font-size: 27px;
-}
-
-#timer {
-    color: #b65378;
-    font-size: 24px;
-    font-weight: bold;
-    line-height: 1.8;
-}
-
-.declaracao {
-    font-size: 18px;
-    line-height: 1.9;
-    text-align: justify;
-}
-
-footer {
-    margin-top: 35px;
-    padding: 20px;
-    color: #b65378;
-}
-
-.coracao {
-    position: fixed;
-    bottom: -30px;
-    animation: subir 8s linear forwards;
-    pointer-events: none;
-    z-index: 0;
-}
-
-@keyframes subir {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para minha princesa ♡</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #713f52;
+      background: linear-gradient(135deg, #ffe5ee, #fff3f6 48%, #f9dce8);
+      overflow-x: hidden;
     }
-    15% {
-        opacity: 1;
+    .page {
+      width: min(900px, 92%);
+      margin: 0 auto;
+      padding: 48px 0 60px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
     }
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-@media(max-width: 500px) {
     h1 {
-        font-size: 35px;
+      color: #c45d80;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      margin: 8px 0 12px;
+      font-weight: normal;
     }
-
-    .card {
-        padding: 25px 18px;
+    .subtitle { color: #a7657e; font-size: 1.08rem; }
+    .counter-card, .letter {
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(211,130,160,.22);
+      border-radius: 22px;
+      padding: 24px;
+      margin: 28px auto;
+      box-shadow: 0 10px 30px rgba(160,82,112,.10);
     }
-
-    .declaracao {
-        font-size: 16px;
+    .counter {
+      color: #c45d80;
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      margin: 10px 0 0;
     }
-}
-</style>
+    .letter {
+      max-width: 720px;
+      line-height: 1.85;
+      font-size: 1.06rem;
+      text-align: left;
+      white-space: pre-line;
+    }
+    .letter h2 {
+      text-align: center;
+      color: #c45d80;
+      font-weight: normal;
+      margin-top: 0;
+    }
+    .main-picture {
+      display: block;
+      width: min(330px, 85%);
+      max-height: 330px;
+      object-fit: cover;
+      margin: 26px auto;
+      border: 9px solid white;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(125,67,91,.18);
+    }
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 30px 0 10px;
+    }
+    .photos img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 7px solid white;
+      border-radius: 16px;
+      box-shadow: 0 8px 22px rgba(125,67,91,.15);
+      transition: transform .2s ease;
+    }
+    .photos img:hover {
+      transform: translateY(-4px) rotate(-1deg);
+    }
+    .ending {
+      color: #c45d80;
+      font-size: 1.2rem;
+      margin-top: 28px;
+    }
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      color: rgba(206,103,143,.55);
+      font-size: 20px;
+      animation: floatUp 8s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(0); opacity: 0; }
+      15% { opacity: 1; }
+      to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+    @media (max-width: 620px) {
+      .page { padding-top: 30px; }
+      .photos { grid-template-columns: 1fr; gap: 18px; }
+      .photos img { max-width: 360px; margin: auto; }
+      .letter { padding: 20px; }
+    }
+  </style>
 </head>
-
 <body>
-
-<div class="container">
-
-    <div style="font-size:55px;">❤️</div>
-
+  <main class="page">
+    <div class="subtitle">um cantinho feito com carinho ♡</div>
     <h1>Para minha princesa</h1>
+    <p class="subtitle">Feliz nosso amor, meu bem!</p>
 
-    <p class="subtitulo">
-        Fiz uma coisinha especial para você, meu amor. 💗
-    </p>
+    <section class="counter-card">
+      <div>Desde que tudo começou...</div>
+      <div class="counter" id="counter">♡</div>
+      <div>12 de dezembro de 2025</div>
+    </section>
 
-    <!-- A FOTO PRECISA ESTAR NA MESMA PASTA DO INDEX.HTML -->
-    <img src="vee-sprout.webp"
-         alt="Vee e Sprout de Dandy's World"
-         class="foto">
+    <img class="main-picture" src="vee-sprout.webp" alt="Vee e Sprout">
 
-    <div class="card">
-        <h2>Desde que tudo começou... 💗</h2>
+    <section class="letter">
+      <h2>Uma cartinha pra você ♡</h2>
+      Oi meu amor, tudo bem?? fiz esse site aq bem besta mesmo pra gente, mas antes de qualquer coisa quero te agradecer por estar sempre do meu lado, eu te amo muito, parece que foi ontem que a gente se conheceu né? o ano passou voando e a gnt ficou cada vez mais proximos e mais intimos, eu amo cada detalhe em vc meu bem, e passou um ano e eu te amo cada vez mais, vc eh o amor da minha vida e virão muitos anos pela frente, Te amo mto
+    </section>
 
-        <p>12 de dezembro de 2025</p>
-
-        <div id="timer"></div>
-
-        <p>Cada segundo ao seu lado é especial. ❤️</p>
+    <!-- AS 3 FOTOS QUE VOCÊ MANDOU -->
+    <div class="photos" aria-label="Fotos">
+      <img src="foto-1.webp" alt="Foto 1">
+      <img src="foto-2.webp" alt="Foto 2">
+      <img src="foto-3.webp" alt="Foto 3">
     </div>
 
-    <div class="card">
-        <h2>Minha declaração 💌</h2>
+    <div class="ending">Eu te amo muito ♡</div>
+  </main>
 
-        <p class="declaracao">
-            Oi meu amor, tudo bem?? Fiz esse site aq bem besta mesmo pra gente, mas antes de qualquer coisa quero te agradecer por estar sempre do meu lado, eu te amo muito, parece que foi ontem que a gente se conheceu né? O ano passou voando e a gnt ficou cada vez mais próximos e mais íntimos, eu amo cada detalhe em vc meu bem, e passou um ano e eu te amo cada vez mais, vc eh o amor da minha vida e virão muitos anos pela frente, Te amo mto. ❤️
-        </p>
-    </div>
+  <script>
+    const startDate = new Date(2025, 11, 12);
 
-    <div class="card">
-        <h2>Uma coisa que nunca muda...</h2>
-        <p style="font-size:19px; line-height:1.8;">
-            Independentemente do tempo que passar,
-            quero continuar criando lembranças lindas
-            ao seu lado. Você é muito especial para mim. 💗
-        </p>
-        <div style="font-size:40px;">💗</div>
-    </div>
+    function updateCounter() {
+      const now = new Date();
+      let diff = now - startDate;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
 
-    <footer>
-        Feito com muito amor, para minha princesa. ❤️
-    </footer>
+      document.getElementById('counter').textContent =
+        `${days} dias, ${hours} horas, ${minutes} minutos e ${seconds} segundos`;
+    }
 
-</div>
+    updateCounter();
+    setInterval(updateCounter, 1000);
 
-<script>
-function atualizar() {
-    const inicio = new Date(2025, 11, 12);
-    const agora = new Date();
-
-    let segundos = Math.floor((agora - inicio) / 1000);
-
-    const dias = Math.floor(segundos / 86400);
-    segundos %= 86400;
-
-    const horas = Math.floor(segundos / 3600);
-    segundos %= 3600;
-
-    const minutos = Math.floor(segundos / 60);
-    segundos %= 60;
-
-    document.getElementById("timer").innerHTML =
-        dias + " dias<br>" +
-        horas + " horas<br>" +
-        minutos + " minutos<br>" +
-        segundos + " segundos";
-}
-
-atualizar();
-setInterval(atualizar, 1000);
-
-setInterval(() => {
-    const h = document.createElement("div");
-    h.className = "coracao";
-    h.innerHTML = ["❤️", "💗", "💕", "💖"][Math.floor(Math.random() * 4)];
-
-    h.style.left = Math.random() * 100 + "vw";
-    h.style.fontSize = (15 + Math.random() * 20) + "px";
-
-    document.body.appendChild(h);
-
-    setTimeout(() => h.remove(), 8000);
-}, 700);
-</script>
-
+    for (let i = 0; i < 18; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '♥';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDelay = (Math.random() * 8) + 's';
+      heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+      heart.style.fontSize = (12 + Math.random() * 18) + 'px';
+      document.body.appendChild(heart);
+    }
+  </script>
 </body>
 </html>
