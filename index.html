@@ -4,238 +4,263 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para minha princesa ♡</title>
+<title>Para minha princesa ❤️</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Georgia, 'Times New Roman', serif;
-  color: #713f52;
-  background: linear-gradient(135deg, #ffe5ee, #fff3f6 48%, #f9dce8);
-  overflow-x: hidden;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.page {
-  width: min(900px, 92%);
-  margin: auto;
-  padding: 48px 0 60px;
-  text-align: center;
-  position: relative;
-  z-index: 1;
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffb6d5, #ffe4ef);
+    color: #8b3157;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: rgba(255,255,255,0.75);
+    padding: 30px 20px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(180,70,120,0.2);
 }
 
 h1 {
-  color: #c45d80;
-  font-size: clamp(2rem, 6vw, 3.2rem);
-  font-weight: normal;
+    font-size: 32px;
+    margin-bottom: 15px;
 }
 
 .subtitle {
-  color: #a7657e;
-  font-size: 1.08rem;
-}
-
-.counter-card, .letter {
-  background: rgba(255,255,255,.78);
-  border: 1px solid rgba(211,130,160,.22);
-  border-radius: 22px;
-  padding: 24px;
-  margin: 28px auto;
-  box-shadow: 0 10px 30px rgba(160,82,112,.10);
+    font-size: 17px;
+    margin-bottom: 25px;
 }
 
 .counter {
-  color: #c45d80;
-  font-size: clamp(1.5rem, 5vw, 2.2rem);
-  margin: 10px 0;
+    background: #ffe4ef;
+    padding: 20px;
+    border-radius: 18px;
+    margin: 20px 0;
 }
 
-.main-picture {
-  display: block;
-  width: min(330px, 85%);
-  max-height: 330px;
-  object-fit: cover;
-  margin: 26px auto;
-  border: 9px solid white;
-  border-radius: 18px;
+.counter h2 {
+    margin-bottom: 12px;
 }
 
-.letter {
-  max-width: 720px;
-  line-height: 1.85;
-  font-size: 1.06rem;
-  text-align: left;
+#tempo {
+    font-size: 20px;
+    font-weight: bold;
 }
 
-.letter h2 {
-  text-align: center;
-  color: #c45d80;
-  font-weight: normal;
+.declaration {
+    margin: 25px 0;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.main-photo {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 20px;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
 }
 
 .photos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 30px 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 25px 0;
 }
 
 .photos img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border: 7px solid white;
-  border-radius: 16px;
-  box-shadow: 0 8px 22px rgba(125,67,91,.15);
-}
-
-.surprise {
-  margin: 35px auto;
-  padding: 25px;
-  background: rgba(255,255,255,.78);
-  border-radius: 22px;
-  max-width: 650px;
-  box-shadow: 0 10px 30px rgba(160,82,112,.10);
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
 button {
-  background: #d9799b;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 14px 28px;
-  font-family: inherit;
-  font-size: 1.1rem;
-  cursor: pointer;
-  box-shadow: 0 5px 15px rgba(160,82,112,.2);
+    background: #ff75a9;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    margin: 20px 0;
+    transition: 0.3s;
 }
 
 button:hover {
-  background: #c45d80;
-  transform: scale(1.04);
+    background: #ed4e8c;
+    transform: scale(1.05);
 }
 
-#surprise {
-  display: none;
-  margin-top: 25px;
-  line-height: 1.8;
-  color: #a34f70;
-  font-size: 1.1rem;
+#surpresa {
+    display: none;
+    background: #ffe4ef;
+    padding: 20px;
+    border-radius: 18px;
+    margin-top: 15px;
+    line-height: 1.7;
+    font-size: 18px;
 }
 
-.ending {
-  color: #c45d80;
-  font-size: 1.2rem;
-  margin-top: 28px;
+.footer {
+    margin-top: 25px;
+    font-size: 15px;
 }
 
 .heart {
-  position: fixed;
-  bottom: -30px;
-  color: rgba(206,103,143,.55);
-  animation: floatUp 8s linear infinite;
-  pointer-events: none;
-  z-index: 0;
+    position: fixed;
+    bottom: -20px;
+    color: #ff5c99;
+    animation: subir 6s linear infinite;
+    pointer-events: none;
+    z-index: -1;
 }
 
-@keyframes floatUp {
-  from { transform: translateY(0); opacity: 0; }
-  15% { opacity: 1; }
-  to { transform: translateY(-110vh); opacity: 0; }
+@keyframes subir {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
 }
 
-@media (max-width: 620px) {
-  .page { padding-top: 30px; }
-  .photos { grid-template-columns: 1fr; }
-  .photos img { max-width: 360px; margin: auto; }
-  .letter { padding: 20px; }
+@media (max-width: 500px) {
+    h1 {
+        font-size: 26px;
+    }
+
+    .photos img {
+        height: 160px;
+    }
 }
 </style>
 </head>
 
 <body>
-<main class="page">
 
-<div class="subtitle">um cantinho feito com carinho ♡</div>
-<h1>Para minha princesa</h1>
-<p class="subtitle">Feliz nosso amor, meu bem!</p>
+<div class="container">
 
-<section class="counter-card">
-  <div>Desde que tudo começou...</div>
-  <div class="counter" id="counter">♡</div>
-  <div>12 de dezembro de 2025</div>
-</section>
+    <h1>Para minha princesa ❤️</h1>
 
-<img class="main-picture" src="vee-sprout.webp" alt="Vee e Sprout">
+    <p class="subtitle">
+        Um cantinho feito especialmente para nós dois.
+    </p>
 
-<section class="letter">
-  <h2>Uma cartinha pra você ♡</h2>
-  Oi meu amor, tudo bem?? fiz esse site aq bem besta mesmo pra gente, mas antes de qualquer coisa quero te agradecer por estar sempre do meu lado, eu te amo muito, parece que foi ontem que a gente se conheceu né? o ano passou voando e a gnt ficou cada vez mais proximos e mais intimos, eu amo cada detalhe em vc meu bem, e passou um ano e eu te amo cada vez mais, vc eh o amor da minha vida e virão muitos anos pela frente, Te amo mto
-</section>
+    <div class="counter">
+        <h2>Estamos juntos há ❤️</h2>
+        <div id="tempo">Carregando...</div>
+    </div>
 
-<!-- SUAS 3 FOTOS -->
-<div class="photos">
-  <img src="foto-1.webp" alt="Foto 1">
-  <img src="foto-2.webp" alt="Foto 2">
-  <img src="foto-3.webp" alt="Foto 3">
+    <img class="main-photo" src="vee-sprout.webp" alt="Vee e Sprout">
+
+    <div class="declaration">
+        <p>
+        Oi meu amor, tudo bem?? fiz esse site aq bem besta mesmo pra gente,
+        mas antes de qualquer coisa quero te agradecer por estar sempre do
+        meu lado, eu te amo muito, parece que foi ontem que a gente se
+        conheceu né? o ano passou voando e a gnt ficou cada vez mais
+        proximos e mais intimos, eu amo cada detalhe em vc meu bem,
+        e passou um ano e eu te amo cada vez mais, vc eh o amor da minha
+        vida e virão muitos anos pela frente, Te amo mto ❤️
+        </p>
+    </div>
+
+    <div class="photos">
+        <img src="foto-1.webp" alt="Foto 1">
+        <img src="foto-2.webp" alt="Foto 2">
+        <img src="foto-3.webp" alt="Foto 3">
+        <img src="foto-4.webp" alt="Foto 4">
+    </div>
+
+    <h2>Tenho uma surpresa pra você 💗</h2>
+
+    <button onclick="mostrarSurpresa()">
+        Clique aqui ❤️
+    </button>
+
+    <div id="surpresa">
+        <p>
+            Feliz nosso primeiro ano juntos, meu amor! ❤️
+            Que esse seja apenas o primeiro de muitos anos.
+            Eu te amo muito e quero continuar construindo
+            muitas lembranças ao seu lado. 💗
+        </p>
+    </div>
+
+    <div class="footer">
+        Feito com muito amor, para você. ❤️
+    </div>
+
 </div>
 
-<!-- BOTÃO DA SURPRESA -->
-<section class="surprise">
-  <h2>Tenho uma surpresa pra você ♡</h2>
-  <button onclick="mostrar()">Clique aqui ❤️</button>
-
-  <div id="surprise">
-    <h2>Feliz nosso primeiro ano! ❤️</h2>
-    Que esse seja apenas o primeiro de muitos capítulos da nossa história.
-    <br>
-    Eu te amo muito! ♡
-  </div>
-</section>
-
-<div class="ending">Eu te amo muito ♡</div>
-
-</main>
-
 <script>
-const startDate = new Date(2025, 11, 12);
+function atualizarTempo() {
+    const inicio = new Date("2025-12-12T00:00:00");
+    const agora = new Date();
 
-function updateCounter() {
-  const now = new Date();
-  const diff = now - startDate;
+    let diferenca = agora - inicio;
 
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
+    if (diferenca < 0) {
+        document.getElementById("tempo").innerText =
+            "Nosso dia está chegando! ❤️";
+        return;
+    }
 
-  document.getElementById('counter').textContent =
-    `${days} dias, ${hours} horas, ${minutes} minutos e ${seconds} segundos`;
+    const segundos = Math.floor(diferenca / 1000);
+
+    const dias = Math.floor(segundos / 86400);
+    const horas = Math.floor((segundos % 86400) / 3600);
+    const minutos = Math.floor((segundos % 3600) / 60);
+    const seg = segundos % 60;
+
+    document.getElementById("tempo").innerText =
+        dias + " dias, " +
+        horas + " horas, " +
+        minutos + " minutos e " +
+        seg + " segundos ❤️";
 }
 
-function mostrar() {
-  document.getElementById("surprise").style.display = "block";
+function mostrarSurpresa() {
+    document.getElementById("surpresa").style.display = "block";
 }
 
-updateCounter();
-setInterval(updateCounter, 1000);
+setInterval(atualizarTempo, 1000);
+atualizarTempo();
 
-for (let i = 0; i < 18; i++) {
-  const heart = document.createElement('div');
-  heart.className = 'heart';
-  heart.textContent = '♥';
-  heart.style.left = Math.random() * 100 + 'vw';
-  heart.style.animationDelay = (Math.random() * 8) + 's';
-  heart.style.animationDuration = (6 + Math.random() * 6) + 's';
-  heart.style.fontSize = (12 + Math.random() * 18) + 'px';
-  document.body.appendChild(heart);
+function criarCoracao() {
+    const coracao = document.createElement("div");
+    coracao.classList.add("heart");
+    coracao.innerHTML = "❤️";
+
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.fontSize = (15 + Math.random() * 20) + "px";
+    coracao.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => {
+        coracao.remove();
+    }, 8000);
 }
+
+setInterval(criarCoracao, 500);
 </script>
 
 </body>
 </html>
-
-
